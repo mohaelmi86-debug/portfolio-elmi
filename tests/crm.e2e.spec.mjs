@@ -24,12 +24,16 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://esm.sh/@supabase/supabase-js@2.57.0", route =>
     route.fulfill({ status: 200, contentType: "application/javascript", body: mockSupabase })
   );
-  await page.addInitScript(() => {
-    window.PORTFOLIO_CONFIG = {
+  // Replace the real project configuration before admin.js initializes.
+  // This keeps browser tests isolated from the production Supabase project.
+  await page.route("**/admin-config.js", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: `window.PORTFOLIO_CONFIG = ${JSON.stringify({
       supabaseUrl: "https://mock-project.supabase.co",
       supabaseAnonKey: "test-anon-key"
-    };
-  });
+    })};`
+  }));
 });
 
 test("affiche la connexion et refuse un mot de passe invalide", async ({ page }) => {
