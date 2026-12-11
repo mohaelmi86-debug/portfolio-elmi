@@ -4,6 +4,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const state = { profile: null, projects: [], services: [], skills: [], journey: [], trainings: [], category: "Tous", query: "", visible: new Set() };
   const storageKey = "portfolio-elmi-visible-projects-v1";
+  let lastFocusedElement = null;
   const projectLogos = { kollecta: "assets/kollecta-mark.svg" };
   const icons = { Finance:"▥", Lecture:"▣", Industrie:"⚙", Éducation:"✦", Commerce:"◇", Laboratoire:"⌕", Santé:"✚", Fintech:"◈", Impact:"♻", Construction:"⌂", Data:"⌗", Innovation:"✧" };
 
@@ -112,7 +113,7 @@
     return String(project.category || "Autres").split(/[·–-]/)[0].trim();
   }
   function renderProfile() {
-    const p = state.profile;
+    const p = state.profile || {};
     $("#hero-headline").textContent = p.headline || "Concepteur de solutions numériques & IA";
     $("#hero-intro").textContent = p.intro || "";
     $("#profile-approach").textContent = p.approach || "";
@@ -138,7 +139,7 @@
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       socials.append(a);
     });
-    document.title = (p.name || "Portfolio") + " — Portfolio";
+    document.title = (p.name || "Portfolio") + " — Product Builder No-Code & IA";
   }
   function renderSkills() {
     const grid = $("#skills-grid");
@@ -193,12 +194,11 @@
     grid.replaceChildren();
     const query = state.query.trim().toLocaleLowerCase("fr");
     const matches = state.projects.filter(p => {
-      const searchable = [p.name, p.category, p.description, p.lead, ...(p.tags || [])].join(" ").toLocaleLowerCase("fr");
+      const searchable = [p.name, p.category, p.status, p.description, p.lead, p.problem, p.business, p.next, ...(p.features || []), ...(p.tech || []), ...(p.tags || [])].join(" ").toLocaleLowerCase("fr");
       return state.visible.has(p.id) && (state.category === "Tous" || categoryName(p) === state.category) && (!query || searchable.includes(query));
     });
     matches.forEach(project => grid.append(createProjectCard(project)));
     $("#no-projects").hidden = matches.length > 0;
-    if (!matches.length) grid.append(node("div", "loading", ""));
   }
   function createProjectCard(project) {
     const card = node("article", "project-card");
@@ -249,13 +249,16 @@
       detailBlock("Modèle économique", project.business),
       detailBlock("Prochaines étapes", project.next)
     );
+    lastFocusedElement = document.activeElement;
     $("#project-modal").hidden = false;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
     $("#modal-close").focus();
   }
   function closeProject() {
     $("#project-modal").hidden = true;
-    document.body.style.overflow = "";
+    document.body.classList.remove("modal-open");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus({ preventScroll: true });
+    lastFocusedElement = null;
   }
   function renderJourney() {
     const root = $("#journey-list"); root.replaceChildren();
@@ -309,7 +312,17 @@
     });
     $("#modal-close").addEventListener("click", closeProject);
     $("#project-modal").addEventListener("click", event => { if (event.target === $("#project-modal")) closeProject(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("#project-modal").hidden) closeProject(); });
+    document.addEventListener("keydown", event => {
+      const modal = $("#project-modal");
+      if (modal.hidden) return;
+      if (event.key === "Escape") { closeProject(); return; }
+      if (event.key !== "Tab") return;
+      const focusable = $("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])", modal).filter(el => el.getClientRects().length > 0);
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length-1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
     $("#mobile-menu").addEventListener("click", () => {
       const menu = $("#mobile-nav"), open = menu.classList.toggle("open");
       $("#mobile-menu").setAttribute("aria-expanded", String(open));
@@ -336,22 +349,28 @@
     });;
   }
   async function init() {
-    try {
-      const [profileXML, projectsXML, servicesXML, skillsXML, journeyXML, trainingsXML] = await Promise.all([
-        loadXML("data/profile.xml"), loadXML("data/projects.xml"), loadXML("data/services.xml"), loadXML("data/skills.xml"), loadXML("data/journey.xml"), loadXML("data/formations.xml")
-      ]);
-      state.profile = parseProfile(profileXML);
-      state.projects = parseProjects(projectsXML);
-      state.skills = parseSkills(skillsXML);
-      state.journey = parseJourney(journeyXML);
-      state.trainings = parseTrainings(trainingsXML);
-      safeSavedSelection(); renderProfile(); renderServices(); renderSkills(); renderJourney(); renderTrainings(); buildFilters(); renderPicker(); renderProjects(); populateInvestorProjects(); bindInteractions();
-      $("#year").textContent = new Date().getFullYear();
-    } catch (error) {
-      console.error(error);
-      $("#project-grid").replaceChildren(node("p", "empty-state", "Le portfolio n’a pas pu charger ses données XML. Vérifie les fichiers du dossier data."));
-      $("#no-projects").hidden = true;
+    const sources = [
+      { path: "data/profile.xml", apply: x => { state.profile = parseProfile(x); } },
+      { path: "data/projects.xml", apply: x => { state.projects = parseProjects(x); } },
+      { path: "data/services.xml", apply: x => { state.services = parseServices(x); } },
+      { path: "data/skills.xml", apply: x => { state.skills = parseSkills(x); } },
+      { path: "data/journey.xml", apply: x => { state.journey = parseJourney(x); } },
+      { path: "data/formations.xml", apply: x => { state.trainings = parseTrainings(x); } }
+    ];
+    const failed = [];
+    await Promise.all(sources.map(async source => {
+      try { source.apply(await loadXML(source.path)); }
+      catch (error) { failed.push(source.path); console.error("Chargement partiel du portfolio :", error); }
+    }));
+    safeSavedSelection();
+    renderProfile(); renderServices(); renderSkills(); renderJourney(); renderTrainings();
+    buildFilters(); renderPicker(); renderProjects(); populateInvestorProjects(); bindInteractions();
+    if (!state.projects.length) {
+      $("#no-projects").textContent = failed.includes("data/projects.xml") ? "Les projets sont temporairement indisponibles. Réessaie dans quelques instants." : "Aucun projet n’est disponible pour le moment.";
+      $("#no-projects").hidden = false;
     }
+    if (failed.length) console.warn("Certaines données n’ont pas pu être chargées :", failed.join(", "));
+    $("#year").textContent = new Date().getFullYear();
   }
   init();
 })();

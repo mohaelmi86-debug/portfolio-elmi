@@ -1,69 +1,48 @@
 # Portfolio — El-Mihdhoir MOHAMED ALI
 
-Portfolio statique et dynamique, géré par GitHub. Le site charge ses contenus à partir de fichiers XML versionnés.
+**Site public :** https://elmihdhoirmohamedali.netlify.app/  
+**Dépôt GitHub :** https://github.com/mohaelmi86-debug/portfolio-elmi
 
-## Architecture
+Portfolio professionnel statique alimenté par des fichiers XML versionnés, avec un CRM connecté à Supabase.
 
-```
-/
-├── index.html
-├── styles.css
-├── app.js
-├── netlify.toml
-├── .github/workflows/validate.yml
-└── data/
-    ├── profile.xml
-    ├── projects.xml
-    ├── skills.xml
-    └── journey.xml
-```
+## Positionnement
+
+**Product Builder No-Code & IA** — conception de produits numériques, automatisation, applications métier et plateformes SaaS. Le profil associe cette activité à une expérience de laboratoire d’analyses industrielles, amiante, métrologie et qualité.
+
+## Pages et architecture
+
+- `index.html` : portfolio principal, offres et formulaire de contact.
+- `etudes-de-cas.html` : études de cas projets.
+- `career.html` : Career Hub.
+- `business.html` : Business Hub.
+- `admin.html`, `admin.js`, `admin.css` : interface privée du CRM.
+- `data/` : profil, projets, services, compétences, parcours et formations en XML.
+- `supabase/migrations/` : historique de création et de sécurisation du schéma CRM.
+- `supabase/functions/` : fonctions serveur `submit-lead` et `admin-leads`.
 
 ## Fonctionnalités
 
-- Chargement des contenus XML dans le navigateur via `fetch` et `DOMParser`.
-- Catalogue des projets généré dynamiquement depuis `data/projects.xml`.
-- Recherche textuelle et filtres par catégorie.
-- Sélection des projets à afficher, mémorisée dans le navigateur.
-- Fiches projet détaillées : besoin, fonctionnalités, technologies, modèle économique et prochaines étapes.
-- Compétences, parcours et formations chargés depuis leurs propres fichiers XML.
-- Interface responsive, navigation mobile et fiches modales.
-- Formulaire de manifestation d’intérêt : prépare un e-mail lorsque l’adresse de réception est renseignée dans `data/profile.xml`.
+- Catalogue de projets piloté par `data/projects.xml`, recherche et filtres par catégorie.
+- Sélection des projets mis en avant, mémorisée dans le navigateur.
+- Fiches détaillées : besoin, fonctionnalités, technologies, modèle économique et prochaines étapes.
+- Chargement indépendant des sources XML : une source indisponible ne bloque plus toute la page.
+- Modales utilisables au clavier, retour du focus après fermeture et lien d’évitement vers le contenu principal.
+- Métadonnées SEO, données structurées Person, favicon, robots.txt et sitemap.xml.
+
+## Formulaire et CRM
+
+Le formulaire public envoie les demandes à l’Edge Function `submit-lead`. La fonction vérifie les champs et le consentement, utilise un honeypot anti-robot et enregistre la demande côté serveur.
+
+L’interface `/admin.html` utilise l’Edge Function `admin-leads`. L’accès admin est vérifié côté serveur à partir du JWT Supabase et de la liste d’adresses autorisées. Les six tables CRM ont RLS activée et aucun privilège direct `anon` ou `authenticated` ; les opérations passent par les fonctions serveur avec `service_role`.
+
+**À configurer pour l’accès administrateur :** créer et confirmer le compte dans Supabase Auth, ajouter son adresse exacte dans le secret `PORTFOLIO_ADMIN_EMAILS`, garder `PORTFOLIO_ALLOWED_ORIGIN` limité au domaine de production (prévu par défaut) et activer la protection contre les mots de passe compromis. Ne jamais exposer la clé `service_role`.
+
+## Déploiement
+
+Le site de production est hébergé sur Netlify, projet `elmihdhoirmohamedali`, relié à ce dépôt et à la branche `main`. Netlify publie automatiquement les changements fusionnés dans `main`. Les Pull Requests disposent de prévisualisations. Le site est servi depuis la racine du dépôt via `netlify.toml`, sans étape de build.
 
 ## Modifier le portfolio
 
-Modifier le fichier XML concerné dans `data/`, en respectant les balises existantes, puis commit/push sur `main`.
+Modifier le fichier XML concerné dans `data/`, respecter sa structure, puis ouvrir une Pull Request vers `main`. Les statuts doivent refléter l’avancement réel : concept, maquette, prototype, pilote ou production.
 
-Exemple pour ajouter un projet dans `data/projects.xml` :
-
-```xml
-<project id="mon-projet">
-  <name>Nom du projet</name>
-  <category>Catégorie · Domaine</category>
-  <status>État d'avancement</status>
-  <description>Description courte</description>
-  <lead>Présentation détaillée</lead>
-  <problem>Problème résolu</problem>
-  <features><item>Fonctionnalité</item></features>
-  <technologies><item>Technologie</item></technologies>
-  <businessModel>Modèle économique</businessModel>
-  <nextSteps>Prochaine étape</nextSteps>
-  <tags><item>Tag</item></tags>
-</project>
-```
-
-GitHub Actions contrôle la syntaxe JavaScript et la validité des fichiers XML à chaque push et pull request.
-
-## Déploiement Netlify
-
-Le fichier `netlify.toml` configure la publication de la racine (`.`) sans commande de build.
-
-Le site Netlify existant `neon-madeleine-137c76` a un dernier déploiement manuel (source `drop`, sans commit Git). Pour que chaque commit GitHub mette automatiquement le site à jour, relier ce dépôt depuis Netlify :
-**Project configuration → Developer settings → Continuous deployment → Repository → Link repository**, puis choisir `mohaelmi86-debug/portfolio-elmi`, branche `main`.
-
-Tant que ce lien n'est pas établi, les changements sont bien présents dans GitHub mais pas encore publiés sur le site public.
-
-## À finaliser avant diffusion
-
-- Ajouter l'adresse e-mail réelle dans `data/profile.xml` (balise `<email>`).
-- Compléter les URL professionnelles dans `<socials>`.
-- Vérifier les statuts et descriptions des projets avant chaque présentation publique.
+Les contrôles GitHub Actions vérifient la syntaxe JavaScript, les fichiers XML, l’unicité des identifiants de projets, des marqueurs HTML/SEO et la présence des ressources publiques.
