@@ -27,6 +27,36 @@ async function loadLeads(){
   if(clientsMode){renderClients();loadFinanceKPIs();}else{renderLeads();loadFinanceKPIs();}$("crm-title").textContent=clientsMode?"Clients gagnés":"Demandes entrantes";$("export-csv").textContent=clientsMode?"⇩ Export clients CSV":"⇩ Export CSV";feedback("load-message",clientsMode?`${total} client(s) gagné(s)`:total?`${total} demande(s)`:"Aucune demande.");$("clients-view").textContent=clientsMode?"← Retour aux demandes":"👥 Clients gagnés";
  }catch(e){feedback("load-message",e.message||"Erreur réseau.",true);}finally{setBusy(false);}
 }
+
+function renderPipeline(stats, total) {
+  const root = $("pipeline-bars");
+  if (!root) return;
+  root.replaceChildren();
+
+  const denominator = Math.max(0, Number(total) || 0);
+  Object.entries(stages).forEach(([key, label]) => {
+    const count = Math.max(0, Number(stats?.[key]) || 0);
+    const percentage = denominator > 0
+      ? Math.min(100, Math.max(0, (count / denominator) * 100))
+      : 0;
+    const row = node("div", "pipeline-row");
+    const track = node("div", "pipeline-track");
+    const fill = node("div", "pipeline-fill");
+    const countLabel = node("span", "pipeline-count", String(count));
+
+    row.append(node("span", "pipeline-label", label));
+    fill.style.width = percentage + "%";
+    fill.setAttribute("role", "progressbar");
+    fill.setAttribute("aria-valuemin", "0");
+    fill.setAttribute("aria-valuemax", "100");
+    fill.setAttribute("aria-valuenow", String(Math.round(percentage)));
+    fill.setAttribute("aria-label", label + " : " + count);
+    track.append(fill);
+    row.append(track, countLabel);
+    root.append(row);
+  });
+}
+
 function renderLeads(){
  const root=$("leads-list");root.replaceChildren();const term=$("search").value.trim().toLowerCase();
  const filtered=leads.filter(l=>[l.name,l.email,l.organization,l.message,l.request_type,l.internal_notes,l.pipeline_stage,l.next_action].join(" ").toLowerCase().includes(term));
