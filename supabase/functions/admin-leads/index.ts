@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
     if (origin && !isAllowedOrigin(origin)) return new Response(null, { status: 403, headers: corsHeaders(origin) });
     return new Response(null, { status: 204, headers: corsHeaders(origin) });
   }
-  if (!["GET", "PATCH", "POST"].includes(req.method)) return json({ error: "Méthode non autorisée." }, 405);
+  if (!["GET", "PATCH", "POST"].includes(req.method)) return json({ error: "Méthode non autorisée." }, 405, origin);
 
   const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
   }
 
   let payload: Record<string, unknown>;
-  try { payload = await req.json(); } catch { return json({ error: "JSON invalide." }, 400); }
+  try { payload = await req.json(); } catch { return json({ error: "JSON invalide." }, 400, origin); }
   if (req.method === "POST" && payload.action === "create_client") {
     const name=typeof payload.name==="string"?payload.name.trim():"";
     const email=typeof payload.email==="string"?payload.email.trim().toLowerCase():"";
@@ -178,7 +178,7 @@ Deno.serve(async (req) => {
   }
   if (payload.action === "dashboard") {
     const { data: rows, error } = await db.from("contact_leads").select("pipeline_stage,estimated_amount,proposal_amount,signed_amount,next_action_at");
-    if (error) return json({ error: "Calcul des indicateurs impossible." }, 500);
+    if (error) return json({ error: "Calcul des indicateurs impossible." }, 500, origin);
     const stats = { new:0, contacted:0, qualified:0, proposal:0, won:0, lost:0 };
     let estimatedAmount=0, proposalAmount=0, signedRevenue=0, late=0;
     const now=Date.now();
@@ -189,23 +189,23 @@ Deno.serve(async (req) => {
       if(row.next_action_at && Date.parse(row.next_action_at)<now && !["won","lost"].includes(stage))late++;
     }
     const total=rows?.length??0;
-    return json({stats,total,late,conversion:total?Math.round(stats.won/total*100):0,estimatedAmount,proposalAmount,signedRevenue});
+    return json({stats,total,late,conversion:total?Math.round(stats.won/total*100):0,estimatedAmount,proposalAmount,signedRevenue}, 200, origin);
   }
   const id = typeof payload.id === "string" ? payload.id : "";
   const allowed = ["status", "internal_notes", "pipeline_stage", "next_action", "next_action_at", "estimated_amount", "proposal_amount", "signed_amount"];
   const patch: Record<string, unknown> = {};
   for (const key of allowed) if (Object.prototype.hasOwnProperty.call(payload, key)) patch[key] = payload[key];
-  if (!id || Object.keys(patch).length === 0) return json({ error: "Identifiant ou champs invalides." }, 400);
-  if ("status" in patch && !["new", "in_progress", "qualified", "closed", "spam"].includes(String(patch.status))) return json({ error: "Statut invalide." }, 400);
-  if ("pipeline_stage" in patch && !["new", "contacted", "qualified", "proposal", "won", "lost"].includes(String(patch.pipeline_stage))) return json({ error: "Étape commerciale invalide." }, 400);
-  for (const key of ["estimated_amount","proposal_amount","signed_amount"]) if (key in patch && (typeof patch[key] !== "number" || !Number.isFinite(patch[key]) || patch[key] < 0 || patch[key] > 1000000000)) return json({ error: `Montant ${key} invalide.` }, 400);
-  if ("internal_notes" in patch && (typeof patch.internal_notes !== "string" || patch.internal_notes.length > 5000)) return json({ error: "Notes invalides (5000 caractères maximum)." }, 400);
-  if ("next_action" in patch && patch.next_action !== null && (typeof patch.next_action !== "string" || patch.next_action.length > 500)) return json({ error: "Action invalide." }, 400);
-  if ("next_action_at" in patch && patch.next_action_at !== null && (typeof patch.next_action_at !== "string" || Number.isNaN(Date.parse(patch.next_action_at)))) return json({ error: "Date de relance invalide." }, 400);
+  if (!id || Object.keys(patch).length === 0) return json({ error: "Identifiant ou champs invalides." }, 400, origin);
+  if ("status" in patch && !["new", "in_progress", "qualified", "closed", "spam"].includes(String(patch.status))) return json({ error: "Statut invalide." }, 400, origin);
+  if ("pipeline_stage" in patch && !["new", "contacted", "qualified", "proposal", "won", "lost"].includes(String(patch.pipeline_stage))) return json({ error: "Étape commerciale invalide." }, 400, origin);
+  for (const key of ["estimated_amount","proposal_amount","signed_amount"]) if (key in patch && (typeof patch[key] !== "number" || !Number.isFinite(patch[key]) || patch[key] < 0 || patch[key] > 1000000000)) return json({ error: `Montant ${key} invalide.` }, 400, origin);
+  if ("internal_notes" in patch && (typeof patch.internal_notes !== "string" || patch.internal_notes.length > 5000)) return json({ error: "Notes invalides (5000 caractères maximum)." }, 400, origin);
+  if ("next_action" in patch && patch.next_action !== null && (typeof patch.next_action !== "string" || patch.next_action.length > 500)) return json({ error: "Action invalide." }, 400, origin);
+  if ("next_action_at" in patch && patch.next_action_at !== null && (typeof patch.next_action_at !== "string" || Number.isNaN(Date.parse(patch.next_action_at)))) return json({ error: "Date de relance invalide." }, 400, origin);
   const { data, error } = await db.from("contact_leads").update(patch).eq("id", id)
     .select("id,status,internal_notes,pipeline_stage,next_action,next_action_at,estimated_amount,proposal_amount,signed_amount").single();
-  if (error) return json({ error: "Mise à jour impossible." }, 500);
-  return json({ data });
+  if (error) return json({ error: "Mise à jour impossible." }, 500, origin);
+  return json({ data }, 200, origin);
 
 });
 
