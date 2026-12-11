@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
 
-const allowedOrigin = "https://elmihdhoirm Mohamedali.netlify.app".replace(" ","");
+const allowedOrigin = (Deno.env.get("PORTFOLIO_ALLOWED_ORIGIN") ?? "https://elmihdhoirmohamedali.netlify.app").replace(/\/$/, "");
 const isAllowedOrigin = (origin: string | null) => !!origin && (
   origin === allowedOrigin ||
   /^https:\/\/deploy-preview-[0-9]+--elmihdhoirmohamedali\.netlify\.app$/.test(origin) ||
