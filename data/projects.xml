@@ -132,4 +132,42 @@
     <item>SaaS</item>
   </tags>
 </project>
+<project id="stockflow-erp">
+  <name>StockFlow ERP</name>
+  <category>Gestion · ERP &amp; Stocks</category>
+  <status>Concept / cadrage fonctionnel</status>
+  <description>Projet de conception d’un ERP de gestion des stocks destiné aux TPE, PME, commerces, distributeurs et petites structures disposant d’un ou plusieurs lieux de stockage. StockFlow ERP vise à centraliser les articles, les fournisseurs, les achats et les mouvements de stock pour donner une vision fiable des disponibilités.</description>
+  <lead>Un outil de pilotage opérationnel pour savoir quoi stocker, où se trouvent les produits, ce qui entre et sort, et quand réapprovisionner. L’objectif est de réduire les ruptures, les surstocks et les écarts d’inventaire grâce à une traçabilité claire.</lead>
+  <problem>Dans de nombreuses petites et moyennes organisations, les stocks sont suivis dans des fichiers dispersés ou des outils non reliés aux achats et aux ventes. Cela complique la connaissance du stock réel, le suivi des réceptions, les transferts entre sites et l’anticipation des réapprovisionnements.</problem>
+  <features>
+    <item>Catalogue centralisé des articles : références, SKU, catégories, unités et variantes</item>
+    <item>Gestion des fournisseurs et des informations d’approvisionnement</item>
+    <item>Demandes et commandes d’achat avec suivi des réceptions partielles ou complètes</item>
+    <item>Suivi des entrées, sorties, ajustements et historique des mouvements de stock</item>
+    <item>Gestion de plusieurs dépôts ou emplacements avec transferts et visibilité par site</item>
+    <item>Inventaires physiques, comptages et rapprochement entre stock théorique et stock constaté</item>
+    <item>Seuils minimums, alertes de rupture et propositions de réapprovisionnement</item>
+    <item>Tableau de bord des niveaux de stock, mouvements, articles à surveiller et commandes en cours</item>
+    <item>Gestion des utilisateurs et des droits selon les responsabilités opérationnelles</item>
+    <item>Exports et rapports pour le suivi des stocks et l’analyse de l’activité</item>
+    <item>Évolutions possibles : lecture code-barres / QR, lots et dates de péremption selon les métiers</item>
+  </features>
+  <technologies>
+    <item>Application web SaaS — architecture à définir</item>
+    <item>Base de données relationnelle — modèle à cadrer</item>
+    <item>Gestion des rôles et permissions</item>
+    <item>API métier et journalisation des mouvements</item>
+    <item>Lecture code-barres / QR — option à étudier</item>
+  </technologies>
+  <businessModel>Abonnement SaaS B2B modulé selon le nombre d’utilisateurs, de sites et les fonctionnalités activées, avec des prestations optionnelles de paramétrage, d’import de données et d’accompagnement.</businessModel>
+  <nextSteps>Valider les segments prioritaires et les processus métier, définir le modèle de données articles / dépôts / mouvements, formaliser les rôles et habilitations, puis produire une maquette fonctionnelle et un MVP centré sur le catalogue, les achats, les entrées-sorties et l’inventaire. Les fonctions avancées (code-barres, lots, péremption et prévision) seront arbitrées après validation du besoin.</nextSteps>
+  <tags>
+    <item>ERP</item>
+    <item>Gestion des stocks</item>
+    <item>Inventaire</item>
+    <item>Achats</item>
+    <item>Multi-entrepôts</item>
+    <item>SaaS B2B</item>
+  </tags>
+</project>
 </projects>

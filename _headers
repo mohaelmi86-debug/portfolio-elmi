@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://esm.sh; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://zmsbdetlnjrpwvbyajcw.supabase.co; form-action 'self' mailto:; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+
+/*.xml
+  Cache-Control: public, max-age=0, must-revalidate
