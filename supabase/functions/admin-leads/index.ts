@@ -1,8 +1,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
 
-const allowedOrigin = (Deno.env.get("PORTFOLIO_ALLOWED_ORIGIN") ?? "https://elmihdhoirmohamedali.netlify.app").replace(/\/$/, "");
+const primaryOrigin = "https://elmihdhoirmohamedali.netlify.app";
+const configuredOrigin = (Deno.env.get("PORTFOLIO_ALLOWED_ORIGIN") ?? primaryOrigin).replace(/\/$/, "");
+const allowedOrigins = new Set([primaryOrigin, configuredOrigin]);
 const isAllowedOrigin = (origin: string | null) => !!origin && (
-  origin === allowedOrigin ||
+  allowedOrigins.has(origin) ||
   /^https:\/\/deploy-preview-[0-9]+--elmihdhoirmohamedali\.netlify\.app$/.test(origin) ||
   /^https:\/\/[a-z0-9-]+--elmihdhoirmohamedali\.netlify\.app$/.test(origin)
 );
