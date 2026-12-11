@@ -47,7 +47,7 @@ test("affiche la connexion et refuse un mot de passe invalide", async ({ page })
 });
 
 test("connecte un administrateur simulé et affiche les demandes CRM", async ({ page }) => {
-  await page.route("https://mock-project.supabase.co/functions/v1/admin-leads**", async route => {
+  await page.route("**/functions/v1/admin-leads**", async route => {
     const request = route.request();
     if (request.method() === "PATCH") {
       return route.fulfill({ json: { stats: { new: 1, contacted: 0, qualified: 0, proposal: 0, won: 0, lost: 0 }, total: 1 } });
@@ -63,6 +63,7 @@ test("connecte un administrateur simulé et affiche les demandes CRM", async ({ 
   });
 
   await page.goto(origin + "/admin.html");
+  await expect.poll(() => page.evaluate(() => window.PORTFOLIO_CONFIG?.supabaseUrl)).toBe("https://mock-project.supabase.co");
   await page.locator("#email").fill("admin@example.test");
   await page.locator("#password").fill("CorrectHorse123!");
   await page.getByRole("button", { name: "Se connecter" }).click();
@@ -78,7 +79,7 @@ test("connecte un administrateur simulé et affiche les demandes CRM", async ({ 
 });
 
 test("affiche proprement une erreur API sans injecter de contenu HTML", async ({ page }) => {
-  await page.route("https://mock-project.supabase.co/functions/v1/admin-leads**", route =>
+  await page.route("**/functions/v1/admin-leads**", route =>
     route.fulfill({ status: 500, json: { error: "<img src=x onerror=alert(1)> API indisponible" } })
   );
   await page.goto(origin + "/admin.html");
