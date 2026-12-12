@@ -170,4 +170,15 @@
     <item>SaaS B2B</item>
   </tags>
 </project>
-</projects>
+<project id="ma-famille">
+  <name>Ma Famille</name><category>Famille · Éducation · Vie quotidienne</category>
+  <status>Maquettes UX/UI réalisées · cadrage fonctionnel disponible · MVP à construire et à tester</status>
+  <description>Ma Famille est un espace numérique familial pensé pour centraliser les informations et les services utiles au quotidien des parents et des enfants. Le concept s’inscrit dans l’univers visuel KIDLY (« Grandir ensemble »), dont les maquettes présentent un tableau de bord enfant/famille et plusieurs espaces complémentaires.</description>
+  <lead>Un espace simple pour suivre la vie de famille : les enfants, l’école, la santé, les devoirs, les activités, les messages et les documents utiles, depuis une expérience mobile claire.</lead>
+  <problem>Les informations liées aux enfants et à l’organisation familiale sont souvent dispersées entre messages, documents, calendriers et applications différentes. Ma Famille vise à proposer un point d’entrée commun, lisible par les parents et adapté aux usages des enfants.</problem>
+  <features><item>Espace famille et tableau de bord personnalisé</item><item>Profils des parents et des enfants, avec navigation par enfant</item><item>Suivi de la scolarité et espace école</item><item>Espace santé pour retrouver les informations utiles de l’enfant</item><item>Suivi des devoirs et des activités</item><item>Agenda et calendrier familial</item><item>Messagerie et notifications</item><item>Documents familiaux et informations partagées</item><item>Suivi des absences et actualités</item><item>Espaces complémentaires envisagés : associations et partenaires éducatifs</item><item>Parcours et accès différenciés selon le profil (parent, enfant et acteurs éducatifs dans l’écosystème KIDLY)</item></features>
+  <technologies><item>Application mobile-first — maquettes d’écrans mobiles disponibles</item><item>Architecture frontend, backend et base de données à définir et valider</item><item>Gestion des comptes, profils et permissions à spécifier</item><item>Protection des données personnelles et des données de mineurs à intégrer dès la conception</item></technologies>
+  <businessModel>Modèle économique non arrêté à ce stade. Le projet est documenté comme un concept produit destiné aux familles, avec une possible extension vers les établissements et partenaires éducatifs à étudier.</businessModel>
+  <nextSteps>Valider le périmètre exact de Ma Famille et son articulation avec l’univers KIDLY, détailler les parcours parent/enfant, définir les règles de consentement et de protection des données des mineurs, choisir la stack technique, construire le MVP (authentification, profils enfants, tableau de bord, agenda et documents), puis réaliser des tests avec des familles avant toute mise en production.</nextSteps>
+  <tags><item>Famille</item><item>Parentalité</item><item>Enfants</item><item>Éducation</item><item>Agenda</item><item>Mobile-first</item><item>Maquettes UX/UI</item></tags><media><item>assets/ma-famille-mockups.svg</item></media>
+</project></projects>
