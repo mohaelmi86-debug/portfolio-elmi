@@ -41,7 +41,7 @@ L’interface `/admin.html` utilise l’Edge Function `admin-leads`. L’accès 
 
 Le site de production est hébergé sur Netlify, projet `elmihdhoirmohamedali`, relié à ce dépôt et à la branche `main`. Netlify publie automatiquement les changements fusionnés dans `main`. Les Pull Requests disposent de prévisualisations. Le site est servi depuis la racine du dépôt via `netlify.toml`, sans étape de build.
 
-## Modifier le portfolio
+## Projet Ma Famille\n\nLe projet `ma-famille` est documenté dans `data/projects.xml`. Les premières maquettes sont présentées dans les études de cas. L’identité visuelle disponible est KIDLY (« Grandir ensemble ») ; Ma Famille correspond à l’espace familial représenté dans ces écrans. Le statut distingue les maquettes existantes du MVP qui reste à construire et à tester.\n\n## Modifier le portfolio
 
 Modifier le fichier XML concerné dans `data/`, respecter sa structure, puis ouvrir une Pull Request vers `main`. Les statuts doivent refléter l’avancement réel : concept, maquette, prototype, pilote ou production.
 
