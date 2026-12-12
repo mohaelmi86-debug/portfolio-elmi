@@ -41,7 +41,18 @@ L’interface `/admin.html` utilise l’Edge Function `admin-leads`. L’accès 
 
 Le site de production est hébergé sur Netlify, projet `elmihdhoirmohamedali`, relié à ce dépôt et à la branche `main`. Netlify publie automatiquement les changements fusionnés dans `main`. Les Pull Requests disposent de prévisualisations. Le site est servi depuis la racine du dépôt via `netlify.toml`, sans étape de build.
 
-## Projet Ma Famille\n\nLe projet `ma-famille` est documenté dans `data/projects.xml`. Les premières maquettes sont présentées dans les études de cas. L’identité visuelle disponible est KIDLY (« Grandir ensemble ») ; Ma Famille correspond à l’espace familial représenté dans ces écrans. Le statut distingue les maquettes existantes du MVP qui reste à construire et à tester.\n\n## Modifier le portfolio
+## Projet Ma Famille
+
+Application Android native multiservices destinée à simplifier la gestion des services municipaux des enfants : cantine, garderie, centre de loisirs, activités extrascolaires, transport scolaire, factures et aides.
+
+- Android natif : Kotlin, Jetpack Compose et Material 3.
+- Services Firebase : Authentication, Cloud Firestore, Storage et Cloud Functions (Node.js 22).
+- Assistant Gemini appelé côté serveur.
+- Aperçu Google AI Studio : https://ai.studio/apps/999b6e7f-454d-4d02-b284-3c24466d0b2f
+
+Le portfolio publie une présentation et des captures optimisées. Le ZIP source Android, les configurations Firebase et le code serveur ne sont pas exposés publiquement. L’archive reçue ne contient pas d’APK/AAB signé ni de version Web autonome. Le paiement en ligne est désactivé dans la configuration fournie ; les règles d’accès et la protection des données de mineurs doivent être auditées avant diffusion.
+
+## Modifier le portfolio
 
 Modifier le fichier XML concerné dans `data/`, respecter sa structure, puis ouvrir une Pull Request vers `main`. Les statuts doivent refléter l’avancement réel : concept, maquette, prototype, pilote ou production.
 

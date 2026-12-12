@@ -37,7 +37,7 @@
       description: xmlText(p, "description"), lead: xmlText(p, "lead"),
       problem: xmlText(p, "problem"), features: xmlItems(p, "features > item"),
       tech: xmlItems(p, "technologies > item"), business: xmlText(p, "businessModel"),
-      next: xmlText(p, "nextSteps"), tags: xmlItems(p, "tags > item"), media: xmlItems(p, "media > item")
+      next: xmlText(p, "nextSteps"), tags: xmlItems(p, "tags > item"), media: xmlItems(p, "media > item"), demoUrl: xmlText(p, "demoUrl")
     }));
   }
   function parseServices(xml) {
@@ -258,6 +258,15 @@
         image.loading = "lazy"; gallery.append(image);
       });
       details.append(gallery);
+    }
+    if (project.demoUrl) {
+      const demoLink = document.createElement("a");
+      demoLink.className = "project-demo-link";
+      demoLink.href = project.demoUrl;
+      demoLink.target = "_blank";
+      demoLink.rel = "noopener noreferrer";
+      demoLink.textContent = "Ouvrir l’aperçu Google AI Studio ↗";
+      details.append(demoLink);
     }
     lastFocusedElement = document.activeElement;
     $("#project-modal").hidden = false;

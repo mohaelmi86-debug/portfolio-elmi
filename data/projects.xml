@@ -171,14 +171,41 @@
   </tags>
 </project>
 <project id="ma-famille">
-  <name>Ma Famille</name><category>Famille · Éducation · Vie quotidienne</category>
-  <status>Maquettes UX/UI réalisées · cadrage fonctionnel disponible · MVP à construire et à tester</status>
-  <description>Ma Famille est un espace numérique familial pensé pour centraliser les informations et les services utiles au quotidien des parents et des enfants. Le concept s’inscrit dans l’univers visuel KIDLY (« Grandir ensemble »), dont les maquettes présentent un tableau de bord enfant/famille et plusieurs espaces complémentaires.</description>
-  <lead>Un espace simple pour suivre la vie de famille : les enfants, l’école, la santé, les devoirs, les activités, les messages et les documents utiles, depuis une expérience mobile claire.</lead>
-  <problem>Les informations liées aux enfants et à l’organisation familiale sont souvent dispersées entre messages, documents, calendriers et applications différentes. Ma Famille vise à proposer un point d’entrée commun, lisible par les parents et adapté aux usages des enfants.</problem>
-  <features><item>Espace famille et tableau de bord personnalisé</item><item>Profils des parents et des enfants, avec navigation par enfant</item><item>Suivi de la scolarité et espace école</item><item>Espace santé pour retrouver les informations utiles de l’enfant</item><item>Suivi des devoirs et des activités</item><item>Agenda et calendrier familial</item><item>Messagerie et notifications</item><item>Documents familiaux et informations partagées</item><item>Suivi des absences et actualités</item><item>Espaces complémentaires envisagés : associations et partenaires éducatifs</item><item>Parcours et accès différenciés selon le profil (parent, enfant et acteurs éducatifs dans l’écosystème KIDLY)</item></features>
-  <technologies><item>Application mobile-first — maquettes d’écrans mobiles disponibles</item><item>Architecture frontend, backend et base de données à définir et valider</item><item>Gestion des comptes, profils et permissions à spécifier</item><item>Protection des données personnelles et des données de mineurs à intégrer dès la conception</item></technologies>
-  <businessModel>Modèle économique non arrêté à ce stade. Le projet est documenté comme un concept produit destiné aux familles, avec une possible extension vers les établissements et partenaires éducatifs à étudier.</businessModel>
-  <nextSteps>Valider le périmètre exact de Ma Famille et son articulation avec l’univers KIDLY, détailler les parcours parent/enfant, définir les règles de consentement et de protection des données des mineurs, choisir la stack technique, construire le MVP (authentification, profils enfants, tableau de bord, agenda et documents), puis réaliser des tests avec des familles avant toute mise en production.</nextSteps>
-  <tags><item>Famille</item><item>Parentalité</item><item>Enfants</item><item>Éducation</item><item>Agenda</item><item>Mobile-first</item><item>Maquettes UX/UI</item></tags><media><item>assets/ma-famille-mockups.svg</item><item>assets/ma-famille-maquette-originale.svg</item></media>
+  <name>Ma Famille</name>
+  <category>Famille · Services municipaux · Enfance</category>
+  <status>Application Android native · code source v1.0.0 · diffusion publique à valider</status>
+  <description>Ma Famille est une application familiale multiservices conçue pour simplifier la gestion des services municipaux et du quotidien des enfants : cantine, garderie, centre de loisirs, activités extrascolaires, transport scolaire, factures et aides. Le projet comprend une application Android native ainsi que des fonctions serveur connectées à Firebase.</description>
+  <lead>Un espace unique pour les parents : suivre les services utilisés par leurs enfants, gérer les réservations et justificatifs, communiquer avec les structures et consulter les informations financières liées aux prestations.</lead>
+  <problem>Les démarches relatives aux services municipaux des enfants peuvent être réparties entre plusieurs guichets, documents, formulaires et espaces numériques. Ma Famille vise à regrouper les principaux parcours familiaux dans une expérience mobile claire, avec des espaces adaptés aux parents, aux enfants et aux structures gestionnaires.</problem>
+  <features>
+    <item>Tableau de bord familial et navigation entre les profils des enfants</item>
+    <item>Gestion des services de cantine et consultation des repas</item>
+    <item>Garderie périscolaire du matin et du soir</item>
+    <item>Centre de loisirs et activités extrascolaires</item>
+    <item>Transport scolaire et informations associées</item>
+    <item>Gestion des réservations, absences et justificatifs</item>
+    <item>Fiches enfants, personnes autorisées à récupérer les enfants et autorisations parentales</item>
+    <item>Espace famille-école : communications, alertes, confirmations de lecture et documents partagés</item>
+    <item>Calendrier familial, notifications et coffre documentaire</item>
+    <item>Factures, historique et justificatifs de paiement, impayés, crédits et aides</item>
+    <item>Espaces de gestion pour les structures et collectivités, avec rôles et organisations</item>
+    <item>Modes d’affichage, accessibilité et préférences utilisateur</item>
+    <item>Assistant IA exécuté côté serveur via les fonctions prévues du projet</item>
+  </features>
+  <technologies>
+    <item>Android natif — Kotlin</item>
+    <item>Jetpack Compose et Material 3</item>
+    <item>Firebase Authentication</item>
+    <item>Cloud Firestore avec persistance hors ligne</item>
+    <item>Firebase Storage et règles d’accès</item>
+    <item>Firebase Cloud Functions — Node.js 22</item>
+    <item>Google Gemini appelé depuis les fonctions serveur</item>
+  </technologies>
+  <businessModel>Modèle tarifaire et modalités de financement à confirmer avec les collectivités et structures utilisatrices. Le paiement en ligne est désactivé dans la configuration fournie et ne doit pas être présenté comme une fonctionnalité active.</businessModel>
+  <nextSteps>Réaliser une revue complète des règles Firestore et Storage, des permissions des co-parents, des rôles et frontières entre organisations, ainsi que de la protection des données sensibles des mineurs. Exécuter les suites de tests, valider les parcours avec les structures pilotes, préparer une version Android signée (APK/AAB) puis organiser la diffusion. Le ZIP reçu contient le code source Android, pas un paquet d’installation signé ni un site Web autonome.</nextSteps>
+  <tags>
+    <item>Android</item><item>Kotlin</item><item>Jetpack Compose</item><item>Services municipaux</item><item>Enfance</item><item>Cantine</item><item>Garderie</item><item>Centre de loisirs</item><item>Transport scolaire</item><item>Firebase</item><item>IA</item>
+  </tags>
+  <media><item>assets/ma-famille-dashboard.webp</item></media>
+  <demoUrl>https://ai.studio/apps/999b6e7f-454d-4d02-b284-3c24466d0b2f</demoUrl>
 </project></projects>
