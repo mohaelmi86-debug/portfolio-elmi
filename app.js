@@ -5,7 +5,7 @@
   const state = { profile: null, projects: [], services: [], skills: [], journey: [], trainings: [], category: "Tous", query: "", visible: new Set() };
   const storageKey = "portfolio-elmi-visible-projects-v1";
   let lastFocusedElement = null;
-  const projectLogos = { kollecta: "assets/kollecta-mark.svg" };
+  const projectLogos = { kollecta: "assets/kollecta-mark.svg", "ma-famille": "assets/ma-famille-logo.svg" };
   const icons = { Finance:"▥", Lecture:"▣", Industrie:"⚙", Éducation:"✦", Commerce:"◇", Laboratoire:"⌕", Santé:"✚", Fintech:"◈", Impact:"♻", Construction:"⌂", Data:"⌗", Innovation:"✧" };
 
   async function loadXML(path) {
@@ -37,7 +37,7 @@
       description: xmlText(p, "description"), lead: xmlText(p, "lead"),
       problem: xmlText(p, "problem"), features: xmlItems(p, "features > item"),
       tech: xmlItems(p, "technologies > item"), business: xmlText(p, "businessModel"),
-      next: xmlText(p, "nextSteps"), tags: xmlItems(p, "tags > item")
+      next: xmlText(p, "nextSteps"), tags: xmlItems(p, "tags > item"), media: xmlItems(p, "media > item")
     }));
   }
   function parseServices(xml) {
@@ -249,6 +249,16 @@
       detailBlock("Modèle économique", project.business),
       detailBlock("Prochaines étapes", project.next)
     );
+    if (project.media?.length) {
+      const gallery = node("section", "project-media");
+      gallery.setAttribute("aria-label", "Maquettes et aperçu du projet");
+      project.media.forEach((src, index) => {
+        const image = document.createElement("img");
+        image.src = src; image.alt = "Maquette " + project.name + " — aperçu " + (index + 1);
+        image.loading = "lazy"; gallery.append(image);
+      });
+      details.append(gallery);
+    }
     lastFocusedElement = document.activeElement;
     $("#project-modal").hidden = false;
     document.body.classList.add("modal-open");
